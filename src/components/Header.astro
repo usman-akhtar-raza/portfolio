@@ -1,70 +1,27 @@
 ---
-import Icon from './Icon.astro';
-
-const pathname = Astro.url.pathname;
-const links = [
-  { href: '/', label: 'Home', index: '01', active: pathname === '/' },
-  { href: '/about', label: 'About', index: '02', active: pathname === '/about' },
-  { href: '/services', label: 'Services', index: '03', active: pathname.startsWith('/services') || pathname.startsWith('/uk/') || pathname.startsWith('/us/') },
-  { href: '/projects', label: 'Projects', index: '04', active: pathname.startsWith('/projects') },
-  { href: '#project-inquiry', label: 'Contact', index: '05', active: false, contact: true },
-];
+const path=Astro.url.pathname
+const links=[['/services/','Services'],['/projects/','Projects'],['/about/','About'],['/services/#guides','Guides']]
 ---
-
-<header class="topbar" data-header>
-  <a class="topbar-mark" href="/" aria-label="Usman Akhtar, home">
-    <span>UA</span>
-    <strong>Usman Akhtar</strong>
-  </a>
-
-  <nav class="topbar-nav" aria-label="Primary navigation">
-    {links.map((link) => <a href={link.href} class:list={{ 'is-active': link.active }} data-nav-link data-contact-trigger={link.contact ? '' : undefined}>{link.label}</a>)}
-  </nav>
-
-  <a class="topbar-talk" href="#project-inquiry" data-contact-trigger>
-    Start a project <Icon name="arrow" class="size-4" />
-  </a>
-
-  <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" data-menu-button>
-    <Icon name="menu" class="menu-open size-6" />
-    <Icon name="close" class="menu-close size-6" />
-  </button>
-
-  <nav id="mobile-navigation" class="mobile-nav" aria-label="Mobile navigation" data-mobile-nav>
-    <p>Index / 2026</p>
-    {links.map((link, index) => (
-      <a href={link.href} style={`--index: ${index}`} data-contact-trigger={link.contact ? '' : undefined}>
-        <span>{link.index}</span>{link.label}
-      </a>
-    ))}
-    <a class="mobile-contact" href="#project-inquiry" data-contact-trigger>
-      akhtarusman716@gmail.com <Icon name="arrow" class="size-5" />
-    </a>
-  </nav>
+<header class="orbit-header">
+ <a class="logotype" href="/" aria-label="Usman Akhtar home"><svg><use href="#logo"/></svg></a>
+ <nav aria-label="Menu" id="menu">
+  {links.map(([href,label])=><a href={href} aria-current={path===href?'page':undefined} class:list={{active:path.startsWith(href)||label==='Guides'&&/^\/(us|uk)\//.test(path)}}>{label}</a>)}
+ </nav>
+ <a class="reach" href="#project-inquiry" data-contact-trigger>Get in touch <svg><use href="#up"/></svg></a>
+ <button id="toggle" aria-controls="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-
 <script>
-  const header = document.querySelector('[data-header]');
-  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
-  const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
-
-  const closeMenu = () => {
-    header?.classList.remove('menu-active');
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Open navigation');
-    document.body.classList.remove('menu-open');
-  };
-
-  menuButton?.addEventListener('click', () => {
-    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-    header?.classList.toggle('menu-active', !isOpen);
-    menuButton.setAttribute('aria-expanded', String(!isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    document.body.classList.toggle('menu-open', !isOpen);
-  });
-
-  mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 900) closeMenu();
-  });
+ const header=document.querySelector('.orbit-header')!
+ const button=header.querySelector<HTMLButtonElement>('#toggle')!
+ const menu=(open:boolean)=>{
+   header.classList.toggle('open',open)
+   button.setAttribute('aria-expanded',String(open))
+   button.setAttribute('aria-label',open?'Close menu':'Open menu')
+ }
+ button.onclick=()=>menu(!header.classList.contains('open'))
+ document.addEventListener('click',e=>{if(!button.contains(e.target as Node))menu(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('open')){menu(false);button.focus()}})
+ const paint=()=>header.classList.toggle('opaque',scrollY>50)
+ window.addEventListener('scroll',paint,{passive:true})
+ paint()
 </script>

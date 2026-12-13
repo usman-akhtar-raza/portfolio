@@ -1,26 +1,20 @@
----
-import Icon from './Icon.astro';
----
-
-<footer class="site-footer">
-  <div>
-    <p class="micro-label">Available for thoughtful product work</p>
-    <a href="#project-inquiry" data-contact-trigger>Start a conversation <Icon name="arrow" class="size-6" /></a>
-  </div>
-  <div class="site-footer-meta">
-    <p>© <span data-year>2026</span> Usman Akhtar</p>
-    <nav aria-label="Footer navigation">
-      <a href="/about">About</a>
-      <a href="/services">Services</a>
-      <a href="/projects">Projects</a>
-      <a href="https://www.linkedin.com/in/usman-akhtar-dev" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a href="https://github.com/usman-akhtar-raza" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a href="/Usman_Akhtar_Full_Stack_AI_Engineer_CV.pdf" download>Resume ↓</a>
-    </nav>
-  </div>
+<footer id="contact">
+ <div class="label"><svg><use href="#spark"/></svg> Contact</div>
+ <a class="message" data-contact-trigger href="#project-inquiry">Let’s talk.<svg><use href="#up"/></svg></a>
+ <div class="email"><a href="mailto:akhtarusman716@gmail.com">akhtarusman716@gmail.com</a><button id="copy">Copy email</button></div>
+ <div class="directory">
+  <div><b>Portfolio</b><a href="/about/">About Usman</a><a href="/projects/">All projects</a><a href="/Usman_Akhtar_Full_Stack_AI_Engineer_CV.pdf" download>Résumé ↓</a></div>
+  <div><b><a href="/services/">Services</a></b><a href="/services/web-development/">Web development</a><a href="/services/saas-mvp-development/">SaaS MVPs</a><a href="/services/ai-application-development/">AI applications</a></div>
+  {['uk','us'].map(region=><div><b>{region.toUpperCase()}</b><a href={'/'+region+'/web-development-services/'}>Web services</a><a href={'/'+region+'/small-business-website-cost/'}>Website cost guide</a></div>)}
+ </div>
+ <div class="end"><span>© 2026 Usman Akhtar</span><a href="https://github.com/usman-akhtar-raza">GitHub ↗</a><a href="https://www.linkedin.com/in/usman-akhtar-dev">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
 </footer>
-
 <script>
-  const year = document.querySelector<HTMLElement>('[data-year]');
-  if (year) year.textContent = String(new Date().getFullYear());
+const button=document.querySelector<HTMLButtonElement>('#copy')!
+button.onclick=async()=>{
+ const email=document.querySelector<HTMLAnchorElement>('.email a')!
+ try{await navigator.clipboard.writeText(email.textContent!);button.textContent='Copied!'}
+ catch{const range=document.createRange();range.selectNodeContents(email);getSelection()?.removeAllRanges();getSelection()?.addRange(range);button.textContent='Email selected'}
+ setTimeout(()=>button.textContent='Copy email',2000)
+}
 </script>

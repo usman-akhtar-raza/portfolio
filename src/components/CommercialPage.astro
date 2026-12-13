@@ -1,4 +1,5 @@
 ---
+import OrbitArt from './OrbitArt.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Icon from './Icon.astro';
@@ -6,6 +7,7 @@ import PageMotion from './PageMotion.astro';
 import SiteFooter from './SiteFooter.astro';
 
 interface DetailItem {
+  href?: string;
   title: string;
   description: string;
 }
@@ -132,6 +134,7 @@ const schema = {
 
   <main id="main-content" class="commercial-main">
     <section class="commercial-hero" aria-labelledby="commercial-title">
+      <OrbitArt />
       <div class="commercial-register hero-enter">
         <span>{register[0]}</span><span>{register[1]}</span><span>{register[2]}</span>
       </div>
@@ -163,11 +166,28 @@ const schema = {
             <span>{String(index + 1).padStart(2, '0')}</span>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
+            {service.href && <a href={service.href}>Explore service <Icon name="arrow" /></a>}
           </article>
         ))}
       </div>
     </section>
 
+    {path === '/services' && (
+      <section id="guides">
+        <div class="commercial-section-heading reveal">
+          <p class="micro-label">UK &amp; US</p><h2>Plan your <em>website.</em></h2>
+        </div>
+        <div class="regions">
+          {['uk','us'].map(region => (
+            <article class="reveal">
+              <h3>{region === 'uk' ? 'United Kingdom' : 'United States'}</h3>
+              <a href={'/'+region+'/web-development-services/'}>Web development services <Icon name="arrow" /></a>
+              <a href={'/'+region+'/small-business-website-cost/'}>Small business website costs <Icon name="arrow" /></a>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
     <section class="commercial-process" aria-labelledby="process-title">
       <header class="commercial-section-heading reveal">
         <p class="micro-label">Delivery / Clear ownership</p>

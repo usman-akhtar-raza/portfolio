@@ -17,7 +17,11 @@
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/vite": "^4.1.12",
     "astro": "^7.2.4",
-    "tailwindcss": "^4.1.12"
+    "tailwindcss": "^4.1.12",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

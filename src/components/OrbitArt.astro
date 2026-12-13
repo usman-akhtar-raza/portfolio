@@ -1,0 +1,28 @@
+---
+const route = Astro.url.pathname;
+const rings = route.includes('cost') || route.includes('web-development') ? 22 : 30;
+const angle = route.includes('projects') ? -32 : route.includes('cost') ? 22 : -16;
+const tint = route.includes('ai-') || route.includes('content-') ? '#ffc1f0' : '#83faff';
+---
+<svg class="orbit-art" viewBox="-240 -240 480 480" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="orbit-ink" gradientTransform="rotate(32)">
+      <stop stop-color={tint} /><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fd84fb"/>
+    </linearGradient>
+    <radialGradient id="moon-light" cx=".25" cy=".24" r=".85">
+      <stop stop-color="white"/><stop offset=".29" stop-color={tint}/><stop offset=".73" stop-color="#5548fd"/><stop offset="1" stop-color="#ea88ff"/>
+    </radialGradient>
+  </defs>
+  <g transform={'rotate('+angle+')'}>
+    <g stroke="url(#orbit-ink)" stroke-width="1.5">
+      {Array.from({length:rings},(_,i)=> {
+        if (route.includes('projects')) return <ellipse rx="185" ry={56+i*2} transform={'rotate('+i*6+')'}/>
+        if (rings === 22) return <ellipse rx={Math.sqrt(1-((i-10.5)/11)**2)*183} ry="55" cy={(i-10.5)*16}/>
+        return <ellipse cx="100" rx="79" ry="113" transform={'rotate('+i*12+') skewX(15)'}/>
+      })}
+    </g>
+    <ellipse rx="239" ry="71" stroke="white" opacity=".56"/>
+    <circle cx="-222" cy="26" r="16" fill="url(#moon-light)"/>
+    <circle cx="194" cy="-40" r="8" fill="#f1ff4d"/>
+  </g>
+</svg>

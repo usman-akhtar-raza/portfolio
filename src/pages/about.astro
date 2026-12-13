@@ -1,4 +1,5 @@
 ---
+import OrbitPortrait from '../components/OrbitPortrait.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
@@ -42,14 +43,15 @@ const schema = {
 
   <main id="main-content" class="page-main">
     <section class="subpage-hero about-hero" aria-labelledby="about-title">
-      <div class="subpage-register hero-enter"><span>Profile / 01</span><span>Lahore, Pakistan</span><span>Updated 2026</span></div>
+      <div class="subpage-register hero-enter"><span>Profile / 01</span><span>Lahore, Pakistan</span><span>Remote worldwide</span></div>
       <div class="subpage-hero-grid">
+        <OrbitPortrait />
         <div>
           <p class="micro-label hero-enter">Engineer / Builder / Product thinker</p>
           <h1 id="about-title" class="subpage-title"><span>ABOUT</span><em>USMAN.</em></h1>
         </div>
         <div class="subpage-intro hero-enter">
-          <p>I build production software across the full product surface—from the interface a person uses to the systems, data, and delivery behind it.</p>
+          <p>I’m a full-stack engineer in Lahore. I build web and mobile apps, connect APIs and bring AI features into the products people use every day.</p>
           <a href="/services">Explore development services <Icon name="arrow" class="size-5" /></a>
         </div>
       </div>

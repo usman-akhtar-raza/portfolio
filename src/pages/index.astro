@@ -1,55 +1,25 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Icon from '../components/Icon.astro';
-
-const capabilities = [
-  { number: '01', title: 'Product before pixels', description: 'I treat interfaces, APIs, data, and deployment as one product system—not disconnected tickets.' },
-  { number: '02', title: 'AI with a job to do', description: 'LLM features should shorten a workflow, improve a decision, or unlock a real user capability.' },
-  { number: '03', title: 'Built to survive production', description: 'Performance, maintainability, observability, and delivery are part of the build from day one.' },
-];
-
-const commercialServices = [
-  {
-    index: '01',
-    title: 'Full-stack web development',
-    description: 'Responsive web applications, SaaS interfaces, admin panels, APIs, databases, and production delivery built as one maintainable product system.',
-    href: '/services/web-development',
-    meta: 'React · Next.js · Node.js',
-  },
-  {
-    index: '02',
-    title: 'SaaS MVP development',
-    description: 'Focused MVP engineering for startup teams that need to validate a real workflow without creating a disposable technical foundation.',
-    href: '/services/saas-mvp-development',
-    meta: 'Product scope · Full-stack · Cloud',
-  },
-  {
-    index: '03',
-    title: 'AI application development',
-    description: 'RAG, content generation, and model-powered product capabilities connected to clear interfaces, controlled services, and useful recovery states.',
-    href: '/services/ai-application-development',
-    meta: 'RAG · Generation · AI SaaS',
-  },
-];
-
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import PageMotion from '../components/PageMotion.astro'
+import OrbitPortrait from '../components/OrbitPortrait.astro'
+import {artwork} from '../orbit/artwork.js'
+const colors=['#82f6fa','#ff8bce','#f1ff4d']
 const outcomes = [
   {
-    index: '001', eyebrow: 'Rulrr 2.0 / Frontend engineering', title: 'A coherent product surface built for continued iteration.',
-    description: 'Turned product requirements into responsive, reusable interface patterns while keeping states, behavior, and team delivery clear.',
-    evidence: ['Component architecture', 'Responsive product states', 'Frontend delivery'], stack: 'FRONTEND · PRODUCT UI · TEAM DELIVERY',
+    role: 'Frontend engineering', title: 'Rulrr 2.0',
+    description: 'I built reusable components for the Rulrr dashboard so teams could ship new features with consistent layouts and interactions.',
     href: '/projects/rulrr-2-frontend-engineering',
   },
   {
-    index: '002', eyebrow: 'Rulrr / Full-stack engineering', title: 'Content generation carried across the complete workflow.',
-    description: 'Built across the product UI, backend orchestration, persistence, and delivery so generation behaved like a reliable product capability.',
-    evidence: ['Full-stack workflow', 'AI service integration', 'Production delivery'], stack: 'FULL-STACK · AI INTEGRATION · SYSTEM DESIGN',
+    role: 'Full-stack engineering', title: 'Rulrr AI Content',
+    description: 'I connected the interface to an AI service and built the backend that saves generated content for later use.',
     href: '/projects/rulrr-content-generation-system',
   },
   {
-    index: '003', eyebrow: 'Lawvera / Final year project', title: 'RAG carried into a complete SaaS web application.',
-    description: 'Designed and built a web-based platform connecting document retrieval, generated responses, product states, and administration into one coherent workflow.',
-    evidence: ['RAG workflow', 'SaaS web platform', 'Full-stack delivery'], stack: 'RAG · AI INTEGRATION · SAAS',
+    role: 'AI application development', title: 'Lawvera',
+    description: 'For my final year project, I built a SaaS app that searches legal documents and uses the relevant passages to answer questions.',
     href: '/projects/lawvera-rag-saas-platform',
   },
 ];
@@ -128,7 +98,7 @@ const schema = {
       '@id': `${siteURL}#profile-page`,
       url: siteURL,
       name: 'Usman Akhtar — Full-Stack Web & AI Application Engineer',
-      dateModified: '2026-08-31T00:00:00+05:00',
+      dateModified: '2026-12-13T00:00:00+05:00',
       mainEntity: { '@id': personID },
       isPartOf: { '@id': `${siteURL}#website` },
     },
@@ -170,372 +140,94 @@ const schema = {
   description="Hire Usman Akhtar, a full-stack software engineer building SaaS platforms, responsive web applications, admin panels, and AI-powered products for startups in the UK, USA, and worldwide."
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   <Header />
-
-  <main id="main-content">
-    <section id="top" class="dossier-hero" aria-labelledby="hero-title">
-      <div class="hero-register hero-enter">
-        <span>Full-stack software engineer</span><span>Web / SaaS / AI</span><span>UK · USA · Worldwide</span>
-        <span class="availability"><i aria-hidden="true"></i> Available for select work</span>
+<main id="main-content">
+<section class="flight" id="home">
+ <div class="stage">
+  <div class="nebula"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="cameo">
+   <div class="portrait-motion"><OrbitPortrait /></div>
+   <canvas class="particles" width="1000" height="1000" aria-hidden="true"></canvas>
+  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="intro">
+   <div class="label available"><i></i>Available for projects</div>
+   <h1 aria-label="Usman Akhtar">Usman<br>Akhtar</h1>
+   <p class="role">Full-Stack &amp; AI Engineer<span>.</span></p>
+   <div class="controls">
+    <a class="cta" href="#work">Explore work <svg><use href="#arr"/></svg></a>
+    <a class="round" href="https://github.com/usman-akhtar-raza" aria-label="GitHub" target="_blank" rel="noreferrer"><svg><use href="#gh"/></svg></a>
+    <a class="round" href="https://www.linkedin.com/in/usman-akhtar-dev" aria-label="LinkedIn" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2a2.3 2.3 0 1 0 0 4.6A2.3 2.3 0 0 0 5 2M3 9h4v13H3zM10 9h3.9v1.8c1-1.6 2.6-2.2 4.2-2.2 3.6 0 4.9 2.1 4.9 6.2V22h-4.1v-6.3c0-2-.3-3.5-2.3-3.5-2.4 0-2.5 2-2.5 3.6V22H10Z"/></svg></a>
+   </div>
+  </div>
+  <div class="skills">
+   <div class="label"><svg><use href="#spark"/></svg> Expertise</div>
+   <h2>What I<br><em>build.</em></h2>
+   <ul>
+    <li><a href="/services/saas-mvp-development/"><b>01</b>SaaS platforms ↗</a></li>
+    <li><a href="/services/ai-application-development/"><b>02</b>AI tools &amp; automation ↗</a></li>
+    <li><a href="/services/web-development/"><b>03</b>Web &amp; mobile apps ↗</a></li>
+   </ul>
+  </div>
+  <div class="bottom">
+    <a class="scroll label" href="#expertise"><span><svg><use href="#arr"/></svg></span> Scroll to explore</a>
+    <div class="chapters" aria-hidden="true"><b>01</b><i><span></span></i>03</div>
+    <button class="sound label" aria-label="Ambient sound" aria-pressed="false"><span><i></i><i></i><i></i><i></i><i></i></span></button>
+  </div>
+  <div class="flash"></div>
+  <div class="portal" aria-hidden="true"><div class="tunnel"></div></div>
+  <div class="title"><div class="label"><svg><use href="#spark"/></svg> Project archive / 01–03</div><h2>Selected <em>work.</em></h2><a href="#work" aria-label="Go to first project"><svg><use href="#arr"/></svg></a></div>
+ </div>
+ <div id="expertise"><span id="services"></span></div>
+</section>
+<section class="work" id="work">
+ <p class="label work-label">Selected projects <span>Concept visuals · Sample data</span></p>
+ <div class="projects" id="gallery">
+  {outcomes.map(({title,role,description,href},i)=>(
+    <article class="project" style={{'--color':colors[i],'--index':i}}>
+      <div><p class="label">0{i+1} / {role}</p><h3>{title}</h3><p class="desc">{description}</p>
+       <a class="case-button" href={href} aria-label={'Read the '+title+' case study'}>Read case study <svg><use href="#up"/></svg></a>
       </div>
-
-      <h1 id="hero-title" class="identity-title" aria-label="Usman Akhtar">
-        <span class="identity-line"><span>USMAN</span></span>
-        <span class="identity-line identity-line-shift"><span>AKHTAR</span></span>
-      </h1>
-
-      <div class="hero-composition">
-        <div class="hero-intro hero-enter">
-          <p class="micro-label">Field note / 001</p>
-          <p>I build production-ready SaaS platforms, admin panels, and AI-powered web applications for startups—from the first interaction to the system behind it.</p>
-          <div class="hero-actions">
-            <a href="/services">Explore services <Icon name="arrow" class="size-5" /></a>
-            <a href="/projects">View case studies <Icon name="arrow" class="size-4" /></a>
-          </div>
-        </div>
-
-        <figure class="portrait-assembly hero-enter" data-portrait>
-          <div class="portrait-window" data-portrait-frame>
-            <img
-              src="/images/usman-akhtar-studio-720.webp"
-              srcset="/images/usman-akhtar-studio-480.webp 480w, /images/usman-akhtar-studio-720.webp 720w, /images/usman-akhtar-studio-941.webp 941w"
-              sizes="(max-width: 899px) 88vw, (max-width: 1180px) 42vw, 28rem"
-              width="941"
-              height="1672"
-              fetchpriority="high"
-              decoding="async"
-              alt="Usman Akhtar in formal attire against a dark emerald studio background"
-            />
-          </div>
-          <figcaption>Usman Akhtar / 2026</figcaption>
-          <span class="portrait-stamp">BUILD<br />WITH<br />INTENT</span>
-        </figure>
-
-        <aside class="hero-brief hero-enter">
-          <p class="micro-label">Current practice</p>
-          <p>Full-stack web, SaaS MVP, mobile, and AI application engineering.</p>
-          <dl>
-            <div><dt>Since</dt><dd>2024</dd></div><div><dt>Mode</dt><dd>Remote</dd></div><div><dt>Bias</dt><dd>Shipping</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <div class="signal-ticker" aria-label="Core engineering disciplines">
-      <div class="ticker-track">
-        <span>PRODUCT ENGINEERING</span><i>✳</i><span>FULL-STACK SYSTEMS</span><i>✳</i><span>AI APPLICATIONS</span><i>✳</i><span>MOBILE EXPERIENCES</span><i>✳</i>
-        <span aria-hidden="true">PRODUCT ENGINEERING</span><i aria-hidden="true">✳</i><span aria-hidden="true">FULL-STACK SYSTEMS</span><i aria-hidden="true">✳</i><span aria-hidden="true">AI APPLICATIONS</span><i aria-hidden="true">✳</i><span aria-hidden="true">MOBILE EXPERIENCES</span><i aria-hidden="true">✳</i>
-      </div>
-    </div>
-
-    <section id="about" class="paper-section profile-section" data-section="about">
-      <div class="section-rail reveal"><span>01</span><p>Profile</p></div>
-      <div class="section-body">
-        <header class="editorial-heading reveal">
-          <p class="micro-label">How I approach the work</p>
-          <h2>Product craft<br />meets <em>system thinking.</em></h2>
-        </header>
-
-        <div class="profile-copy reveal">
-          <p class="drop-copy">I’m a software engineer focused on production ready products, not isolated screens, novelty AI demos, or architecture for its own sake.</p>
-          <div>
-            <p>My work spans React and Next.js interfaces, React Native applications, NestJS services, database design, cloud delivery, and practical OpenAI integrations.</p>
-            <p>The common thread is ownership: understand the user problem, make the system legible, and carry the result into production.</p>
-          </div>
-        </div>
-
-        <div class="principle-ledger">
-          {capabilities.map((item, index) => (
-            <article class="principle-row reveal" style={`--stagger: ${index * 65}ms`}>
-              <span>{item.number}</span><h3>{item.title}</h3><p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section id="services" class="home-services" aria-labelledby="home-services-title">
-      <header class="home-services-heading reveal">
-        <p class="micro-label">02 / Services</p>
-        <h2 id="home-services-title">Build the product.<br /><em>Connect the system.</em></h2>
-        <div><p>Remote full-stack development for startup and product teams in the UK, USA, and worldwide.</p><a href="/services">View all services <Icon name="arrow" class="size-5" /></a></div>
-      </header>
-      <div class="home-services-grid">
-        {commercialServices.map((service, index) => (
-          <a class="home-service-card reveal" style={`--stagger: ${index * 60}ms`} href={service.href}>
-            <span>{service.index}</span><h3>{service.title}</h3><p>{service.description}</p><strong>{service.meta}</strong><Icon name="arrow" class="size-6" />
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section id="work" class="ink-section work-section" data-section="work">
-      <div class="section-rail reveal"><span>03</span><p>Selected evidence</p></div>
-      <div class="section-body">
-        <header class="work-heading reveal">
-          <p class="micro-label">No invented case studies</p>
-          <h2>Work measured by<br /><em>what moved.</em></h2>
-          <p>Selected production outcomes drawn directly from professional experience.</p>
-        </header>
-
-        <div class="work-ledger">
-          {outcomes.map((item, index) => (
-            <article class="work-row reveal" style={`--stagger: ${index * 70}ms`}>
-              <div class="work-number">{item.index}</div>
-              <div class="work-story">
-                <p class="micro-label">{item.eyebrow}</p><h3>{item.title}</h3><p>{item.description}</p>
-              </div>
-              <div class="work-evidence">
-                <p class="micro-label">Evidence</p><ul>{item.evidence.map((evidence) => <li>{evidence}</li>)}</ul><span>{item.stack}</span>
-              </div>
-              {item.href ? (
-                <a class="work-arrow" href={item.href} aria-label={`Read ${item.title} case study`}><Icon name="arrow" class="size-7" /></a>
-              ) : (
-                <div class="work-arrow" aria-hidden="true"><Icon name="arrow" class="size-7" /></div>
-              )}
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery" class="gallery-section" data-section="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-register reveal">
-        <span>04 / Practice gallery</span><span>Five working surfaces</span><span>Scroll to explore</span>
-      </div>
-
-      <header class="gallery-heading reveal">
-        <p class="micro-label">Visual index / Built from the practice</p>
-        <h2 id="gallery-title">Systems in motion.<br /><em>Not decoration.</em></h2>
-        <p>A visual index of the interfaces, mobile workflows, AI application flows, and delivery systems I work across.</p>
-      </header>
-
-      <div class="gallery-grid">
-        <article class="gallery-card gallery-card-interface reveal" style="--stagger: 40ms" data-gallery-card>
-          <div class="gallery-visual gallery-interface" aria-hidden="true">
-            <div class="interface-toolbar"><i></i><i></i><i></i><span>product.surface / 01</span></div>
-            <div class="interface-shell">
-              <div class="interface-sidebar"><span></span><span></span><span></span><span></span></div>
-              <div class="interface-content">
-                <div class="interface-title"></div>
-                <div class="interface-metrics"><i></i><i></i><i></i></div>
-                <div class="interface-chart"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-              </div>
-            </div>
-          </div>
-          <footer><span>01 / Interface systems</span><strong>Clarity across complex product surfaces.</strong></footer>
-        </article>
-
-        <article class="gallery-card gallery-card-mobile reveal" style="--stagger: 90ms" data-gallery-card>
-          <div class="gallery-visual gallery-mobile" aria-hidden="true">
-            <div class="gallery-mobile-rotator" data-mobile-rotation>
-              <img class="gallery-mobile-image gallery-mobile-front" src="/images/mobile-workflows-iphone17.png" alt="" loading="lazy" decoding="async" />
-              <img class="gallery-mobile-image gallery-mobile-back" src="/images/mobile-workflows-iphone17-back.png" alt="" loading="lazy" decoding="async" />
-            </div>
-            <span class="mobile-index">GESTURE / STATE / FLOW</span>
-          </div>
-          <footer><span>02 / Mobile workflows</span><strong>Small screens with full product intent.</strong></footer>
-        </article>
-
-        <article class="gallery-card gallery-card-ai reveal" style="--stagger: 140ms" data-gallery-card>
-          <div class="gallery-visual gallery-ai" aria-hidden="true">
-            <div class="ai-grid"></div>
-            <span class="ai-node ai-node-a">INPUT</span><span class="ai-node ai-node-b">MODEL</span><span class="ai-node ai-node-c">TOOL</span><span class="ai-node ai-node-d">OUTPUT</span>
-            <i class="ai-link ai-link-a"></i><i class="ai-link ai-link-b"></i><i class="ai-link ai-link-c"></i>
-            <p>USEFUL AI<br />LIVES INSIDE<br />THE WORKFLOW.</p>
-          </div>
-          <footer><span>03 / AI application flows</span><strong>Models connected to real user capability.</strong></footer>
-        </article>
-
-        <article class="gallery-card gallery-card-portrait reveal" style="--stagger: 190ms" data-gallery-card>
-          <div class="gallery-visual gallery-portrait">
-            <img
-              src="/images/usman-akhtar-studio-720.webp"
-              srcset="/images/usman-akhtar-studio-480.webp 480w, /images/usman-akhtar-studio-720.webp 720w, /images/usman-akhtar-studio-941.webp 941w"
-              sizes="(max-width: 899px) calc(100vw - 2.5rem), 55vw"
-              width="941"
-              height="1672"
-              loading="lazy"
-              fetchpriority="low"
-              decoding="async"
-              alt="Usman Akhtar, software engineer, in a formal studio portrait"
-            />
-            <span>ENGINEER / BUILDER / OWNER</span>
-          </div>
-          <footer><span>04 / The operator</span><strong>One engineer across the whole surface.</strong></footer>
-        </article>
-
-        <article class="gallery-card gallery-card-terminal reveal" style="--stagger: 240ms" data-gallery-card>
-          <div class="gallery-visual gallery-terminal" aria-hidden="true">
-            <div class="terminal-bar"><span>delivery.log</span><span>● LIVE</span></div>
-            <div class="terminal-lines">
-              <p><span>01</span> $ verify product surface</p><p><span>02</span> ✓ interface compiled</p><p><span>03</span> ✓ services connected</p><p><span>04</span> ✓ data path observed</p><p><span>05</span> <b>ready to ship_</b></p>
-            </div>
-            <div class="terminal-meter"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          </div>
-          <footer><span>05 / Delivery systems</span><strong>Quiet infrastructure, repeatable releases.</strong></footer>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience" class="paper-section timeline-section" data-section="experience">
-      <div class="section-rail reveal"><span>05</span><p>Timeline</p></div>
-      <div class="section-body timeline-layout">
-        <header class="timeline-intro reveal">
-          <p class="micro-label">Experience / Education</p>
-          <h2>Built in teams.<br />Sharpened by shipping.</h2>
-          <p>Experience across frontend product work, full-stack systems, remote collaboration, and cloud delivery.</p>
-          <a href="/Usman_Akhtar_Full_Stack_AI_Engineer_CV.pdf" download>Full resume <Icon name="arrow" class="size-4" /></a>
-        </header>
-
-        <div class="career-ledger">
-          {experience.map((item, index) => (
-            <article class="career-row reveal" style={`--stagger: ${index * 65}ms`}>
-              <div class="career-year">{item.year}</div>
-              <div class="career-company"><h3>{item.company}</h3><span>{item.location}</span></div>
-              <div class="career-detail">{item.roles.map((role) => <strong>{role}</strong>)}<p>{item.detail}</p></div>
-            </article>
-          ))}
-
-          <div class="education-strip reveal">
-            <p class="micro-label">Education</p>
-            <div><span>2022—2026</span><strong>Bachelor’s in Computer Software Engineering</strong><p>The Superior University</p></div>
-            <div><span>2020—2022</span><strong>Higher Secondary School Certificate (HSSC)</strong><p>Govt. Shah Hussain Associate College</p></div>
-            <div><span>2018—2020</span><strong>Secondary School Certificate (SSC)</strong><p>Academy for Academic Excellence</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="signal-section" aria-labelledby="toolkit-title">
-      <div class="toolkit-header reveal">
-        <p class="micro-label">Technical index / Actively used</p>
-        <h2 id="toolkit-title">Tools are temporary.<br />Engineering judgment travels.</h2>
-      </div>
-      <div class="toolkit-ledger">
-        {toolkit.map((group, groupIndex) => (
-          <div class="toolkit-row reveal" style={`--stagger: ${groupIndex * 55}ms`}>
-            <p>{group.label}</p>
-            <div>{group.items.map((item, index) => <span style={`--item-index: ${index}`}>{item}</span>)}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section id="faq" class="home-faq" aria-labelledby="home-faq-title">
-      <header class="home-faq-heading reveal">
-        <p class="micro-label">06 / UK website questions</p>
-        <h2 id="home-faq-title">Before you commission<br /><em>a website.</em></h2>
-        <p>Clear answers to the questions UK businesses commonly ask before hiring a web developer.</p>
-      </header>
-
-      <div class="home-faq-content">
-        <div class="home-faq-list">
-          {ukWebsiteFaqs.map((item, index) => (
-            <details class="reveal" style={`--stagger: ${index * 45}ms`}>
-              <summary>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <strong>{item.question}</strong>
-                <i aria-hidden="true">+</i>
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-        <nav class="home-faq-guides reveal" aria-label="Regional website cost guides">
-          <p class="micro-label">Detailed regional guides</p>
-          <a href="/uk/small-business-website-cost">UK website cost guide <Icon name="arrow" class="size-5" /></a>
-          <a href="/us/small-business-website-cost">USA website cost guide <Icon name="arrow" class="size-5" /></a>
-        </nav>
-      </div>
-    </section>
-
-    <section id="contact" class="contact-section" data-section="contact">
-      <div class="contact-register reveal"><span>07 / Contact</span><span>Serving UK · USA</span><span>Remote · Worldwide</span></div>
-      <div class="contact-title reveal"><p>LET’S BUILD</p><p>SOMETHING</p><p><em>USEFUL.</em></p></div>
-      <div class="contact-lower reveal">
-        <p>I’m available for remote full-stack web development, SaaS MVPs, AI application work, and long-term product collaboration with teams in the UK, USA, and worldwide.</p>
-        <a href="#project-inquiry" data-contact-trigger>akhtarusman716@gmail.com <Icon name="arrow" class="size-8" /></a>
-      </div>
-      <footer>
-        <p>© <span data-year>2026</span> Usman Akhtar</p>
-        <div><a href="https://www.linkedin.com/in/usman-akhtar-dev" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/Usman_Akhtar_Full_Stack_AI_Engineer_CV.pdf" download>Resume ↓</a></div>
-        <a href="#top">Back to top ↑</a>
-      </footer>
-    </section>
-  </main>
-
-  <script>
-    const year = document.querySelector('[data-year]');
-    if (year) year.textContent = String(new Date().getFullYear());
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const revealElements = document.querySelectorAll<HTMLElement>('.reveal');
-    const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
-    const galleryCards = document.querySelectorAll<HTMLElement>('[data-gallery-card]');
-    const mobileRotator = document.querySelector<HTMLElement>('[data-mobile-rotation]');
-
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealElements.forEach((element) => element.classList.add('is-visible'));
-    } else {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-      revealElements.forEach((element) => revealObserver.observe(element));
-
-      if (mobileRotator) {
-        const mobileSpinObserver = new IntersectionObserver((entries, observer) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          mobileRotator.classList.add('is-spinning');
-          observer.unobserve(mobileRotator);
-        }, { rootMargin: '0px 0px -15% 0px', threshold: 0.3 });
-        mobileSpinObserver.observe(mobileRotator);
-      }
-
-      let ticking = false;
-      const updateProgress = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progressBar?.style.setProperty('--progress', String(max > 0 ? window.scrollY / max : 0));
-        ticking = false;
-      };
-      window.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateProgress);
-      }, { passive: true });
-      updateProgress();
-
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        galleryCards.forEach((card) => {
-          card.addEventListener('pointermove', (event) => {
-            const bounds = card.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            card.style.setProperty('--gallery-rx', `${y * -1.2}deg`);
-            card.style.setProperty('--gallery-ry', `${x * 1.2}deg`);
-          });
-          card.addEventListener('pointerleave', () => {
-            card.style.setProperty('--gallery-rx', '0deg');
-            card.style.setProperty('--gallery-ry', '0deg');
-          });
-        });
-      }
-    }
-
-    const trackedSections = document.querySelectorAll<HTMLElement>('[data-section]');
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = (entry.target as HTMLElement).dataset.section;
-        navLinks.forEach((link) => link.classList.toggle('is-active', link.hash === `#${id}`));
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    trackedSections.forEach((section) => sectionObserver.observe(section));
-  </script>
+      <div class="visual" set:html={artwork(i,colors[i])}></div>
+    </article>
+  ))}
+ </div>
+</section>
+<section id="about">
+ <div class="orbit-print" aria-hidden="true"></div>
+ <div class="profile">
+  <div class="label"><svg><use href="#spark"/></svg> About me</div>
+  <h2>Based in<br><em>Lahore.</em></h2>
+  <p>I’m Usman, a software engineer working remotely with product teams. At Rulrr I started in frontend development and moved into full-stack engineering. Today I build everything from mobile interfaces to AI services.</p>
+  <div class="tools">React &nbsp;/&nbsp; Next.js &nbsp;/&nbsp; React Native &nbsp;/&nbsp; Node.js &nbsp;/&nbsp; AWS</div>
+  <a class="more" href="/about/">More about me ↗</a>
+ </div>
+</section>
+<section id="experience" class="commercial-faq">
+ <div class="commercial-section-heading reveal">
+  <p class="micro-label">Experience</p>
+  <h2>Where I’ve <em>worked.</em></h2>
+  <a class="more" href="/Usman_Akhtar_Full_Stack_AI_Engineer_CV.pdf" download>Download résumé ↓</a>
+ </div>
+ <div class="career">
+  {experience.map(job=><article class="reveal">
+   <p class="micro-label">{job.year} / {job.location}</p><h3>{job.company}</h3>
+   {job.roles.map(role=><strong>{role}</strong>)}<p>{job.detail}</p>
+  </article>)}
+  <details class="reveal"><summary>Technology stack<span aria-hidden="true">+</span></summary>
+    {toolkit.map(group=><p><strong>{group.label}</strong>{group.items.join(' · ')}</p>)}
+  </details>
+ </div>
+</section>
+<section id="faq" class="commercial-faq">
+ <div class="commercial-section-heading reveal"><p class="micro-label">Project questions</p><h2>Before we <em>start.</em></h2><a class="more" href="/services/">Explore services ↗</a></div>
+ <div class="commercial-faq-list">
+ {ukWebsiteFaqs.map(item=><details class="reveal"><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}
+ </div>
+</section>
+</main>
+<SiteFooter />
+<PageMotion />
+<script>import '../orbit/main.js'</script>
 </Layout>
