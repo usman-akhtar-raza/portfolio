@@ -9,10 +9,10 @@ import SiteFooter from '../../components/SiteFooter.astro';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
-  url: 'https://www.usmandevhub.top/projects/rulrr-content-generation-system',
+  url: 'https://www.usmandevhub.top/projects/rulrr-content-generation-system/',
   name: 'Rulrr Content Generation System — Full-Stack Case Study',
   description: 'A sanitized case study of Usman Akhtar’s full-stack engineering work on a content generation system at Rulrr.',
-  author: { '@type': 'Person', '@id': 'https://www.usmandevhub.top/#usman-akhtar', name: 'Usman Akhtar' },
+  author: { '@type': 'Person', url: 'https://www.usmandevhub.top/about/', '@id': 'https://www.usmandevhub.top/#usman-akhtar', name: 'Usman Akhtar' },
   keywords: ['Full-stack engineering', 'AI integration', 'Backend orchestration', 'Content generation system'],
 };
 ---
@@ -30,12 +30,13 @@ const schema = {
   <main id="main-content" class="page-main case-main case-main-ai">
     <section class="case-hero" aria-labelledby="case-title">
       <OrbitArt />
-      <a class="case-back hero-enter" href="/projects">← Project index</a>
+      <a class="case-back hero-enter" href="/projects/">← Project index</a>
       <div class="case-kicker hero-enter"><span>Case study / 002</span><span>Rulrr</span><span>Full-stack engineering</span></div>
-      <h1 id="case-title" class="case-title case-title-long"><span>CONTENT</span><em>GENERATION.</em></h1>
+      <h1 id="case-title" class="case-title case-title-long"><span>CONTENT</span>{' '}<em>GENERATION.</em></h1>
       <div class="case-summary hero-enter">
         <p class="micro-label">Role / Full-Stack Engineer</p>
-        <p>An AI-enabled product workflow carried across the user experience, backend coordination, persistence, and production delivery—described without disclosing Rulrr’s private system.</p>
+        <p>At Rulrr I connected a mobile content editor to an AI generation service. I worked on request validation, progress updates and saving results so users can return to an earlier draft.</p>
+        <a class="more" href="/services/ai-application-development/">AI application development ↗</a>
       </div>
     </section>
 
@@ -79,7 +80,7 @@ const schema = {
 
     <nav class="case-next" aria-label="Project navigation">
       <span>Return to</span>
-      <a href="/projects">All selected projects <Icon name="arrow" class="size-7" /></a>
+      <a href="/projects/">All selected projects <Icon name="arrow" class="size-7" /></a>
     </nav>
   </main>
 

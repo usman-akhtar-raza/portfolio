@@ -9,10 +9,10 @@ import SiteFooter from '../../components/SiteFooter.astro';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
-  url: 'https://www.usmandevhub.top/projects/rulrr-2-frontend-engineering',
+  url: 'https://www.usmandevhub.top/projects/rulrr-2-frontend-engineering/',
   name: 'Rulrr 2.0 — Frontend Engineering Case Study',
   description: 'A sanitized case study of Usman Akhtar’s frontend engineering work on Rulrr 2.0.',
-  author: { '@type': 'Person', '@id': 'https://www.usmandevhub.top/#usman-akhtar', name: 'Usman Akhtar' },
+  author: { '@type': 'Person', url: 'https://www.usmandevhub.top/about/', '@id': 'https://www.usmandevhub.top/#usman-akhtar', name: 'Usman Akhtar' },
   keywords: ['Frontend engineering', 'Responsive UI', 'Component architecture', 'Product engineering'],
 };
 ---
@@ -30,12 +30,13 @@ const schema = {
   <main id="main-content" class="page-main case-main">
     <section class="case-hero" aria-labelledby="case-title">
       <OrbitArt />
-      <a class="case-back hero-enter" href="/projects">← Project index</a>
+      <a class="case-back hero-enter" href="/projects/">← Project index</a>
       <div class="case-kicker hero-enter"><span>Case study / 001</span><span>Rulrr</span><span>Frontend engineering</span></div>
-      <h1 id="case-title" class="case-title"><span>RULRR</span><em>2.0</em></h1>
+      <h1 id="case-title" class="case-title"><span>RULRR</span>{' '}<em>2.0</em></h1>
       <div class="case-summary hero-enter">
         <p class="micro-label">Role / Frontend Engineer</p>
-        <p>A confidentiality-safe account of building a coherent product frontend without exposing Rulrr’s actual interface or private product implementation.</p>
+        <p>I built responsive frontend components for Rulrr 2.0. I defined how shared views handle loading, empty results and failed requests so users can tell when to wait and when to try again.</p>
+        <a class="more" href="/services/web-development/">Full-stack web development ↗</a>
       </div>
     </section>
 
@@ -79,7 +80,7 @@ const schema = {
 
     <nav class="case-next" aria-label="Project navigation">
       <span>Next case study</span>
-      <a href="/projects/rulrr-content-generation-system">Rulrr Content Generation System <Icon name="arrow" class="size-7" /></a>
+      <a href="/projects/rulrr-content-generation-system/">Rulrr Content Generation System <Icon name="arrow" class="size-7" /></a>
     </nav>
   </main>
 

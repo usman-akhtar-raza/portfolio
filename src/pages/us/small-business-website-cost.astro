@@ -12,7 +12,7 @@ const pricingBands = [
     label: 'Professional business website',
     price: 'Around $2,000–$10,000',
     bestFor: 'A service business that needs custom presentation, conversion-focused pages, responsive delivery, and dependable technical foundations.',
-    includes: ['Customised design and reusable page system', 'Mobile, performance, forms, and technical SEO', 'Launch support and agreed handover'],
+    includes: ['Customized design and reusable page system', 'Mobile, performance, forms, and technical SEO', 'Launch support and agreed handover'],
   },
   {
     label: 'Custom platform or web application',
@@ -23,15 +23,18 @@ const pricingBands = [
 ];
 
 const faqs = [
-  { question: 'What is a realistic budget for a five-page US business website?', answer: 'A professional five-page site often costs a few thousand dollars, but there is no reliable flat rate. Strategy, custom design, copy, migration, forms, analytics, and SEO requirements determine the actual scope.' },
+  { question: 'How much does a website cost for a small business in the US?', answer: 'A professional build can cost $2,000–$10,000 up front. A simple site with supplied copy and one contact form is easier to price than a site with online ordering, payments or customer accounts.' },
+  { question: 'How much does it cost to run a website per month?', answer: 'Divide annual renewals by 12 and add hosting, software and support subscriptions. For example, $60 a month plus a $20 annual domain averages $61.67 a month. The initial design and development fee is separate.' },
+  { question: 'What is a realistic budget for a five-page US business website?', answer: 'The five-page example above budgets $4,000 for development and content, plus $740 for year-one running costs. Strategy, custom design, copy, migration, forms, analytics, and SEO requirements determine the actual scope.' },
   { question: 'Are domain, hosting, and maintenance included?', answer: 'They may be included or separate. The proposal should identify domain ownership, hosting, SSL, backups, monitoring, software updates, support hours, and any recurring platform or third-party fees.' },
   { question: 'How long does a small-business website take to build?', answer: 'A focused marketing site can often be delivered in several weeks when content and feedback are ready. Bespoke product design, content creation, integrations, migrations, or application workflows require a longer delivery plan.' },
-  { question: 'Does a new website include SEO?', answer: 'A responsible build should include technical foundations such as crawlable pages, metadata, sitemap support, performance, mobile responsiveness, and accessible structure. Rankings also require useful content, authority, links, and ongoing optimisation.' },
+  { question: 'Does a new website include SEO?', answer: 'A responsible build should include technical foundations such as crawlable pages, metadata, sitemap support, performance, mobile responsiveness, and accessible structure. Rankings also require useful content, authority, links, and ongoing optimization.' },
   { question: 'Should my business own the source code and hosting account?', answer: 'Ownership and portability should be agreed before development. Clarify source-code access, domain and hosting accounts, design assets, licensed dependencies, analytics, and the process for moving the site later.' },
   { question: 'Can you provide a proposal in USD and work with a US team?', answer: 'Yes. I can provide a USD proposal with explicit milestones and work through async updates with planned overlap for reviews and decisions across US time zones.' },
 ];
 
 const sources = [
+  { label: 'US freelancer and studio website budgets — Intervolutions', href: 'https://www.intervolutions.com/website-cost/' },
   { label: 'How Much Does It Cost to Build a Website? — TechRadar', href: 'https://www.techradar.com/news/how-much-does-it-cost-to-build-a-website' },
   { label: 'Best Small Business Website Builders — TechRadar', href: 'https://www.techradar.com/best/best-small-business-website-builders' },
   { label: 'Google SEO Starter Guide', href: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' },
@@ -40,21 +43,20 @@ const sources = [
 const alternates = [
   { hreflang: 'en-GB', href: 'https://www.usmandevhub.top/uk/small-business-website-cost/' },
   { hreflang: 'en-US', href: 'https://www.usmandevhub.top/us/small-business-website-cost/' },
-  { hreflang: 'x-default', href: 'https://www.usmandevhub.top/us/small-business-website-cost/' },
 ];
 ---
 
 <RegionalCostGuide
-  title="How Much Does a Small Business Website Cost in the USA? 2026 Guide | Usman Akhtar"
-  description="A practical 2026 guide to small-business website costs in the USA, including template, professional website, and custom web application ranges, cost drivers, ownership, hosting, and SEO."
+  title="Small Business Website Cost in the US | Prices & Calculator"
+  description="Budget $2,000–$10,000 for a professional US small business website. Compare DIY and custom options and calculate first-year and recurring costs in USD."
   path="/us/small-business-website-cost/"
   regionCode="US"
   regionName="the United States"
   htmlLang="en-US"
   ogLocale="en_US"
   heroAccent="in the USA?"
-  shortAnswer="In 2026, a professionally built US small-business website commonly begins in the low thousands and can reach $10,000 or more. A template-led site can cost less, while custom applications, SaaS workflows, e-commerce, and integrations move into substantially higher budgets."
-  rangeNote="Broad market guidance, not a fixed personal quote. Scope and delivery model determine the final price."
+  shortAnswer="A professional website for a US small business can cost $2,000–$10,000 up front with a freelancer or small studio. A DIY site can start with a monthly subscription. Add hosting, domain renewal and maintenance to budget for year one."
+  rangeNote="Planning estimates in USD. Custom applications, payments and integrations need separate estimates."
   {pricingBands}
   regionalNotes={[
     'Use a written USD proposal with deliverables, assumptions, milestone payments, and recurring third-party costs separated clearly.',
@@ -63,9 +65,10 @@ const alternates = [
   {faqs}
   {sources}
   relatedLinks={[
-    { label: 'Web development services for US startups', href: '/us/web-development-services' },
-    { label: 'SaaS MVP development', href: '/services/saas-mvp-development' },
-    { label: 'View real project case studies', href: '/projects' },
+    { label: 'Compare UK costs in GBP', href: '/uk/small-business-website-cost/' },
+    { label: 'Web development services for US startups', href: '/us/web-development-services/' },
+    { label: 'SaaS MVP development', href: '/services/saas-mvp-development/' },
+    { label: 'View real project case studies', href: '/projects/' },
   ]}
   {alternates}
 />

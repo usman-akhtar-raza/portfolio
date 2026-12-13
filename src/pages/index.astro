@@ -10,17 +10,17 @@ const outcomes = [
   {
     role: 'Frontend engineering', title: 'Rulrr 2.0',
     description: 'I built reusable components for the Rulrr dashboard so teams could ship new features with consistent layouts and interactions.',
-    href: '/projects/rulrr-2-frontend-engineering',
+    href: '/projects/rulrr-2-frontend-engineering/',
   },
   {
     role: 'Full-stack engineering', title: 'Rulrr AI Content',
     description: 'I connected the interface to an AI service and built the backend that saves generated content for later use.',
-    href: '/projects/rulrr-content-generation-system',
+    href: '/projects/rulrr-content-generation-system/',
   },
   {
     role: 'AI application development', title: 'Lawvera',
     description: 'For my final year project, I built a SaaS app that searches legal documents and uses the relevant passages to answer questions.',
-    href: '/projects/lawvera-rag-saas-platform',
+    href: '/projects/lawvera-rag-saas-platform/',
   },
 ];
 
@@ -48,10 +48,18 @@ const toolkit = [
   { label: 'Delivery', items: ['AWS EC2', 'AWS S3', 'Git', 'CI/CD', 'TypeScript'] },
 ];
 
-const ukWebsiteFaqs = [
+const projectFaqs = [
+  {
+    question: 'How much does a website cost for a small business in the US?',
+    answer: 'For a professional US website, start with a planning range of $2,000–$10,000 for the build. Add domain renewal, hosting and support for your first-year budget. A template can work for a business that only needs a few pages and a contact form.',
+  },
+  {
+    question: 'Can I hire you remotely for a US or UK software project?',
+    answer: 'Yes. I’m Usman Akhtar, a full-stack and AI developer based in Lahore, Pakistan. I work remotely with US and UK teams, provide written updates and agree overlap for demos. Send a project brief with the main workflow, integrations and target launch date.',
+  },
   {
     question: 'How much does a small business website cost in the UK?',
-    answer: 'The cost depends on the number of pages, design requirements, integrations, content, and whether you need a straightforward business website or a custom web application. After a short discovery call, I provide a clear proposal in GBP with the scope, milestones, and payment stages stated upfront.',
+    answer: 'For a UK small business, a freelance website build can cost £1,500–£6,000. Copywriting, bookings and online payments change the scope. I can quote in GBP and separate the build from recurring fees.',
   },
   {
     question: 'How long does it take to build a business website?',
@@ -89,6 +97,7 @@ const schema = {
       '@id': `${siteURL}#website`,
       url: siteURL,
       name: 'Usman Akhtar',
+      alternateName: 'Usman DevHub',
       description: 'Portfolio and web development services of Usman Akhtar, a Full-Stack and AI Application Engineer serving startups remotely in the UK, USA, and worldwide.',
       inLanguage: 'en',
       author: { '@id': personID },
@@ -121,8 +130,8 @@ const schema = {
       '@type': 'FAQPage',
       '@id': `${siteURL}#website-faq`,
       url: `${siteURL}#faq`,
-      inLanguage: 'en-GB',
-      mainEntity: ukWebsiteFaqs.map((item) => ({
+      inLanguage: 'en',
+      mainEntity: projectFaqs.map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: {
@@ -136,8 +145,8 @@ const schema = {
 ---
 
 <Layout
-  title="Full-Stack Web Developer for SaaS & AI Products | Usman Akhtar"
-  description="Hire Usman Akhtar, a full-stack software engineer building SaaS platforms, responsive web applications, admin panels, and AI-powered products for startups in the UK, USA, and worldwide."
+  title="Usman Akhtar | Full-Stack & AI Developer for US and UK Teams"
+  description="Remote full-stack developer in Lahore building websites, SaaS MVPs and AI applications for US and UK teams. See case studies, compare website costs and request a quote."
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Header />
@@ -199,9 +208,13 @@ const schema = {
  <div class="profile">
   <div class="label"><svg><use href="#spark"/></svg> About me</div>
   <h2>Based in<br><em>Lahore.</em></h2>
-  <p>I’m Usman, a software engineer working remotely with product teams. At Rulrr I started in frontend development and moved into full-stack engineering. Today I build everything from mobile interfaces to AI services.</p>
+  <p>I’m Usman Akhtar, a full-stack and AI developer based in Lahore, Pakistan. I work remotely with product teams in the US and UK. At Rulrr I started in frontend development and moved into full-stack engineering. Today I build everything from mobile interfaces to AI services.</p>
   <div class="tools">React &nbsp;/&nbsp; Next.js &nbsp;/&nbsp; React Native &nbsp;/&nbsp; Node.js &nbsp;/&nbsp; AWS</div>
-  <a class="more" href="/about/">More about me ↗</a>
+  <div class="price-links">
+    <a href="/about/">More about me ↗</a>
+    <a href="/us/web-development-services/">Web development for US startups ↗</a>
+    <a href="/uk/web-development-services/">Web development for UK businesses ↗</a>
+  </div>
  </div>
 </section>
 <section id="experience" class="commercial-faq">
@@ -221,9 +234,15 @@ const schema = {
  </div>
 </section>
 <section id="faq" class="commercial-faq">
- <div class="commercial-section-heading reveal"><p class="micro-label">Project questions</p><h2>Before we <em>start.</em></h2><a class="more" href="/services/">Explore services ↗</a></div>
+ <div class="commercial-section-heading reveal"><p class="micro-label">FAQ</p>
+  <h2>Frequently asked <em>questions</em></h2>
+  <div class="price-links">
+   <a href="/us/small-business-website-cost/">US website costs &amp; calculator ↗</a>
+   <a href="/uk/small-business-website-cost/">UK website costs &amp; calculator ↗</a>
+   <a href="/services/">Explore development services ↗</a>
+  </div></div>
  <div class="commercial-faq-list">
- {ukWebsiteFaqs.map(item=><details class="reveal"><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}
+ {projectFaqs.map(item=><details class="reveal"><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}
  </div>
 </section>
 </main>

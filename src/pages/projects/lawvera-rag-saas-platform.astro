@@ -6,7 +6,7 @@ import Icon from '../../components/Icon.astro';
 import PageMotion from '../../components/PageMotion.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 
-const pageURL = 'https://www.usmandevhub.top/projects/lawvera-rag-saas-platform';
+const pageURL = 'https://www.usmandevhub.top/projects/lawvera-rag-saas-platform/';
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -16,7 +16,7 @@ const schema = {
       url: pageURL,
       name: 'Lawvera RAG SaaS Platform — Full-Stack Case Study',
       description: 'A case study of Lawvera, Usman Akhtar’s final-year SaaS web application focused on retrieval-augmented generation and legal information workflows.',
-      author: { '@type': 'Person', '@id': 'https://www.usmandevhub.top/#usman-akhtar', name: 'Usman Akhtar' },
+      author: { '@type': 'Person', url: 'https://www.usmandevhub.top/about/', '@id': 'https://www.usmandevhub.top/#usman-akhtar', name: 'Usman Akhtar' },
       keywords: ['RAG SaaS platform', 'AI web application', 'Full-stack engineering', 'Final year project'],
       image: 'https://www.usmandevhub.top/images/lawvera-rag-saas-webapp-showcase.png',
     },
@@ -25,7 +25,7 @@ const schema = {
       '@id': `${pageURL}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.usmandevhub.top/' },
-        { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.usmandevhub.top/projects' },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.usmandevhub.top/projects/' },
         { '@type': 'ListItem', position: 3, name: 'Lawvera RAG SaaS Platform', item: pageURL },
       ],
     },
@@ -46,12 +46,13 @@ const schema = {
   <main id="main-content" class="page-main case-main case-main-lawvera">
     <section class="case-hero" aria-labelledby="case-title">
       <OrbitArt />
-      <a class="case-back hero-enter" href="/projects">← Selected work</a>
+      <a class="case-back hero-enter" href="/projects/">← Selected work</a>
       <div class="case-kicker hero-enter"><span>Case study / 003</span><span>Final year project</span><span>Full-stack · RAG · SaaS</span></div>
-      <h1 id="case-title" class="case-title case-title-long"><span>LAWVERA</span><em>RAG SAAS.</em></h1>
+      <h1 id="case-title" class="case-title case-title-long"><span>LAWVERA</span>{' '}<em>RAG SAAS.</em></h1>
       <div class="case-summary hero-enter">
         <p class="micro-label">Role / Full-Stack Engineer</p>
-        <p>A web-based SaaS platform exploring how retrieval-augmented generation can make legal information workflows more focused, traceable, and useful.</p>
+        <p>I built Lawvera as my final-year software engineering project. It uses retrieval-augmented generation (RAG) to find relevant passages in legal documents and show the sources alongside an answer.</p>
+        <a class="more" href="/services/saas-mvp-development/">SaaS MVP development ↗</a>
       </div>
     </section>
 
@@ -120,7 +121,7 @@ const schema = {
 
     <nav class="case-next" aria-label="Project navigation">
       <span>Explore services</span>
-      <a href="/services/ai-application-development">AI application development <Icon name="arrow" class="size-7" /></a>
+      <a href="/services/ai-application-development/">AI application development <Icon name="arrow" class="size-7" /></a>
     </nav>
   </main>
 

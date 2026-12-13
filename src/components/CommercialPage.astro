@@ -85,7 +85,7 @@ const {
 } = Astro.props;
 
 const siteURL = 'https://www.usmandevhub.top';
-const pageURL = `${siteURL}${path}`;
+const pageURL = new URL(Astro.url.pathname, siteURL).href;
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -111,9 +111,17 @@ const schema = {
         : path.startsWith('/us/')
           ? { '@type': 'Country', name: 'United States' }
           : [{ '@type': 'Country', name: 'United Kingdom' }, { '@type': 'Country', name: 'United States' }],
-      provider: { '@type': 'Person', '@id': `${siteURL}/#usman-akhtar`, name: 'Usman Akhtar' },
+      provider: { '@type': 'Person', url: siteURL + '/about/', '@id': `${siteURL}/#usman-akhtar`, name: 'Usman Akhtar' },
       url: pageURL,
       keywords,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': pageURL + '#faq',
+      url: pageURL + '#faq',
+      mainEntity: faqs.map(({question,answer}) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
     },
     {
       '@type': 'BreadcrumbList',
@@ -141,13 +149,16 @@ const schema = {
       <div class="commercial-hero-grid">
         <div>
           <p class="micro-label hero-enter">{eyebrow}</p>
-          <h1 id="commercial-title" class="commercial-title"><span>{heroLine}</span><em>{heroAccent}</em></h1>
+          <h1 id="commercial-title" class="commercial-title"><span>{heroLine}</span>{' '}<em>{heroAccent}</em></h1>
         </div>
         <div class="commercial-intro hero-enter">
           <p>{intro}</p>
+          {(path.startsWith('/us/') || path.startsWith('/uk/')) && (
+            <a class="more" href={path.slice(0,4)+'small-business-website-cost/'}>Compare website costs in {path.startsWith('/us/') ? 'USD' : 'GBP'} ↗</a>
+          )}
           <div class="commercial-actions">
             <a class="commercial-action-primary" href="#project-inquiry" data-contact-trigger>Discuss your project <Icon name="arrow" class="size-5" /></a>
-            <a href="/projects">View case studies</a>
+            <a href="/projects/">View case studies</a>
           </div>
           <p class="commercial-availability"><i aria-hidden="true"></i>{availability}</p>
         </div>
@@ -216,10 +227,10 @@ const schema = {
       </div>
     </section>
 
-    <section class="commercial-faq" aria-labelledby="faq-title">
+    <section id="faq" class="commercial-faq" aria-labelledby="faq-title">
       <header class="commercial-section-heading reveal">
         <p class="micro-label">Project questions</p>
-        <h2 id="faq-title">Before we start.</h2>
+        <h2 id="faq-title">Frequently asked questions</h2>
       </header>
       <div class="commercial-faq-list">
         {faqs.map((item, index) => (

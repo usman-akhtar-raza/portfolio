@@ -1,5 +1,4 @@
 import { portrait } from "./portrait.js";
-import { init } from "./robot.js";
 const q = (s) => document.querySelector(s),
   all = (s) => document.querySelectorAll(s),
   clamp = (x) => Math.min(1, Math.max(0, x)),
@@ -51,11 +50,7 @@ const streaks = Array.from({ length: 265 }, (_, i) => {
 tunnel.innerHTML = streaks.join("");
 const face = portrait(q(".stage"));
 let model;
-try {
-  model = init(canvas, face.anchor);
-} catch {
-  document.body.classList.add("fallback");
-}
+let fallback = false;
 let ctx,
   volume,
   enabled = false;
@@ -145,7 +140,7 @@ function layout() {
           "none";
       flash.style.opacity = 0;
     }
-    if (!model) {
+    if (fallback) {
       const phone = mobile.matches;
       const { x, y, width, height, size } = face.anchor;
       canvas.style.left =
@@ -247,3 +242,26 @@ document.addEventListener("visibilitychange", () => {
 document.fonts.ready.then(resize);
 rm.addEventListener("change", resize);
 resize();
+
+// Keep the portfolio usable while the optional WebGL bundle loads.
+async function startScene() {
+  try {
+    const { init } = await import("./robot.js");
+    model = init(canvas, face.anchor);
+  } catch {
+    fallback = true;
+    document.body.classList.add("fallback");
+  }
+  resize();
+}
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      observer.disconnect();
+      startScene();
+    }
+  });
+  observer.observe(scene);
+} else {
+  startScene();
+}

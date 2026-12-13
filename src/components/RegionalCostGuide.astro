@@ -1,4 +1,5 @@
 ---
+import WebsiteBudget from './WebsiteBudget.astro';
 import OrbitArt from './OrbitArt.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
@@ -107,8 +108,9 @@ const schema = {
       headline: title.split('|')[0].trim(),
       description,
       datePublished: '2026-08-31T00:00:00+05:00',
-      dateModified: '2026-08-31T00:00:00+05:00',
-      author: { '@id': personID, '@type': 'Person', name: 'Usman Akhtar' },
+      dateModified: '2026-12-13T00:00:00+05:00',
+      inLanguage: htmlLang,
+      author: { url: siteURL + '/about/', '@id': personID, '@type': 'Person', name: 'Usman Akhtar' },
       publisher: { '@id': personID },
       mainEntityOfPage: { '@id': `${pageURL}#webpage` },
       about: ['Small business website cost', 'Web development pricing', regionName],
@@ -146,17 +148,18 @@ const schema = {
       <header class="guide-hero">
       <OrbitArt />
         <div class="guide-register hero-enter">
-          <span>{regionCode} website cost / 2026</span><span>Independent planning guide</span><span>Written by Usman Akhtar</span>
+          <span>{regionCode} website cost / 2026</span><span>Independent planning guide</span><span>By <a href="/about/">Usman Akhtar</a> · Updated <time datetime="2026-12-13">13 Dec 2026</time></span>
         </div>
         <div class="guide-hero-grid">
           <div>
             <p class="micro-label hero-enter">Small-business website planning</p>
-            <h1><span>How much does a small business website cost</span><em>{heroAccent}</em></h1>
+            <h1><span>How much does a small business website cost</span>{' '}<em>{heroAccent}</em></h1>
           </div>
           <aside class="guide-answer hero-enter" aria-label="Short answer">
             <p class="micro-label">The short answer</p>
             <p>{shortAnswer}</p>
             <span>{rangeNote}</span>
+            <a class="more" href="#calculator">Calculate first-year costs ↓</a>
           </aside>
         </div>
       </header>
@@ -164,8 +167,8 @@ const schema = {
       <section class="guide-pricing" aria-labelledby="guide-pricing-title">
         <header class="guide-section-heading reveal">
           <p class="micro-label">01 / Planning ranges</p>
-          <h2 id="guide-pricing-title">Three very different things can all be called <em>“a website”.</em></h2>
-          <p>These are broad market-planning ranges, not a fixed quote. The useful comparison is what each route includes, what it excludes, and what the business needs the website to achieve.</p>
+          <h2 id="guide-pricing-title">Compare {regionCode} website costs <em>by project type</em></h2>
+          <p>Compare one-time fees and monthly plans over the same period. Ask the provider to list the pages, content and integrations included in each option.</p>
         </header>
         <div class="guide-price-grid">
           {pricingBands.map((band, index) => (
@@ -178,6 +181,8 @@ const schema = {
           ))}
         </div>
       </section>
+
+      <WebsiteBudget region={regionCode} />
 
       <section class="guide-drivers" aria-labelledby="guide-drivers-title">
         <header class="guide-section-heading reveal">
@@ -204,13 +209,13 @@ const schema = {
             {quoteChecklist.map((item) => <li class="reveal">{item}</li>)}
           </ul>
           <div class="guide-region-notes reveal">
-            <p class="micro-label">Working with a remote developer in {regionName}</p>
+            <p class="micro-label">Hiring remotely from {regionName}</p>
             {regionalNotes.map((note) => <p>{note}</p>)}
           </div>
         </div>
       </section>
 
-      <section class="guide-faq" aria-labelledby="guide-faq-title">
+      <section id="faq" class="guide-faq" aria-labelledby="guide-faq-title">
         <header class="guide-section-heading reveal">
           <p class="micro-label">04 / Buyer questions</p>
           <h2 id="guide-faq-title">Website cost questions, answered clearly.</h2>
@@ -233,7 +238,7 @@ const schema = {
 
       <footer class="guide-citations">
         <p class="micro-label">Sources and methodology</p>
-        <p>Market ranges were cross-checked against publicly available pricing guidance. They are indicative only; requirements and commercial terms determine an actual proposal.</p>
+        <p>These planning ranges draw on the provider guides below. The five-page example uses illustrative figures so you can check the arithmetic against your own quote. Ask for a written quote for your own project.</p>
         <ul>{sources.map((source) => <li><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}</ul>
       </footer>
     </article>
